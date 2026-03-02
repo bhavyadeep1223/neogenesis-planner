@@ -1,44 +1,57 @@
 async function sendMessage() {
     const input = document.getElementById("user-input");
     const message = input.value.trim();
-
-    if (message === "") return;
+    if (!message) return;
 
     addMessage(message, "user");
     input.value = "";
 
-    // Typing animation
-    const typingDiv = addMessage("Typing...", "bot");
-    typingDiv.classList.add("typing");
+    const typing = addMessage("⚡ Generating...", "bot");
+    typing.style.opacity = "0.6";
 
     try {
         const response = await fetch("/chat", {
             method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({ message: message })
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message })
         });
 
         const data = await response.json();
+        typing.remove();
+        typeWriterEffect(data.reply, "bot");
 
-        typingDiv.remove();
-        addMessage(data.reply, "bot");
-
-    } catch (error) {
-        typingDiv.remove();
-        addMessage("Error connecting to server.", "bot");
+    } catch (err) {
+        typing.remove();
+        addMessage("Connection error.", "bot");
     }
 }
 
 function addMessage(text, sender) {
     const chatBox = document.getElementById("chat-box");
-    const messageDiv = document.createElement("div");
-    messageDiv.classList.add("message", sender);
-    messageDiv.innerText = text;
-
-    chatBox.appendChild(messageDiv);
+    const msg = document.createElement("div");
+    msg.classList.add("message", sender);
+    msg.innerText = text;
+    chatBox.appendChild(msg);
     chatBox.scrollTop = chatBox.scrollHeight;
+    return msg;
+}
 
-    return messageDiv;
+function typeWriterEffect(text, sender) {
+    const chatBox = document.getElementById("chat-box");
+    const msg = document.createElement("div");
+    msg.classList.add("message", sender);
+    chatBox.appendChild(msg);
+
+    let i = 0;
+    const speed = 15;
+
+    function typing() {
+        if (i < text.length) {
+            msg.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typing, speed);
+        }
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+    typing();
 }

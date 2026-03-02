@@ -2,39 +2,34 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Neogenesis Planner Bot</title>
-
-    <!-- Flask Static CSS -->
+    <title>Neogenesis AI</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='myfirstbot.css') }}">
 </head>
 <body>
 
+<div class="animated-bg"></div>
+
 <div class="chat-container">
-    
+
     <div class="chat-header">
-        🧠 Neogenesis Planner
+        <div class="logo">⚡ Neogenesis AI</div>
+        <div class="status-dot"></div>
     </div>
 
     <div class="chat-box" id="chat-box">
         <div class="message bot">
-            Hey bro 👋 Tell me what you want to plan today.
+            Welcome to the Neon Core ⚡ What are we building today?
         </div>
     </div>
 
     <div class="input-area">
-        <input 
-            type="text" 
-            id="user-input" 
-            placeholder="Type your goal here..."
-            onkeypress="if(event.key === 'Enter') sendMessage()"
-        />
-        <button onclick="sendMessage()">Send</button>
+        <input type="text" id="user-input" placeholder="Type your idea..."
+            onkeypress="if(event.key === 'Enter') sendMessage()">
+        <button onclick="sendMessage()">➤</button>
     </div>
 
 </div>
 
-<!-- Flask Static JS -->
 <script src="{{ url_for('static', filename='myfirstbot.js') }}"></script>
-
 </body>
 </html>

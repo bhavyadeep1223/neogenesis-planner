@@ -1,115 +1,153 @@
-body {
+* {
     margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
     font-family: 'Segoe UI', sans-serif;
-    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    height: 100vh;
+    overflow: hidden;
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    background: #0e0b16;
 }
 
+/* Animated gradient background */
+.animated-bg {
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        #4b0082,
+        #ff6600,
+        #8a2be2,
+        #ff4500
+    );
+    background-size: 400% 400%;
+    animation: gradientFlow 15s ease infinite;
+    filter: blur(80px);
+    z-index: -1;
+}
+
+@keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Glass Chat Container */
 .chat-container {
-    width: 400px;
-    height: 600px;
-    background: #ffffff;
-    border-radius: 20px;
+    width: 430px;
+    height: 660px;
+    background: rgba(20, 10, 35, 0.7);
+    backdrop-filter: blur(25px);
+    border-radius: 30px;
+    box-shadow: 0 0 50px rgba(255, 102, 0, 0.4);
     display: flex;
     flex-direction: column;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
     overflow: hidden;
 }
 
+/* Header */
 .chat-header {
-    background: linear-gradient(90deg, #007bff, #00c6ff);
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     color: white;
-    padding: 18px;
-    font-size: 20px;
     font-weight: bold;
-    text-align: center;
-    box-shadow: 0 0 20px rgba(0, 198, 255, 0.6);
+    font-size: 18px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
 }
 
+.logo {
+    background: linear-gradient(90deg, #ff6600, #8a2be2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    background: #00ff88;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #00ff88;
+}
+
+/* Chat Area */
 .chat-box {
     flex: 1;
-    padding: 15px;
+    padding: 20px;
     overflow-y: auto;
-    background: #f4f9ff;
     display: flex;
     flex-direction: column;
 }
 
+/* Messages */
 .message {
-    padding: 12px 16px;
-    margin-bottom: 12px;
-    border-radius: 18px;
     max-width: 75%;
-    animation: pop 0.3s ease;
+    padding: 12px 18px;
+    margin-bottom: 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from { transform: translateY(15px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
 }
 
 .user {
-    background: linear-gradient(90deg, #007bff, #00c6ff);
-    color: white;
     align-self: flex-end;
-    border-bottom-right-radius: 5px;
+    background: linear-gradient(145deg, #ff6600, #ff4500);
+    color: white;
+    box-shadow: 0 0 15px rgba(255, 100, 0, 0.6);
 }
 
 .bot {
-    background: #e3f2fd;
-    color: #333;
     align-self: flex-start;
-    border-bottom-left-radius: 5px;
+    background: linear-gradient(145deg, #8a2be2, #4b0082);
+    color: white;
+    box-shadow: 0 0 15px rgba(138, 43, 226, 0.6);
 }
 
+/* Input Area */
 .input-area {
     display: flex;
-    padding: 12px;
-    background: white;
+    padding: 15px;
+    border-top: 1px solid rgba(255,255,255,0.1);
 }
 
 input {
     flex: 1;
-    padding: 10px;
-    border-radius: 20px;
-    border: 1px solid #ccc;
+    padding: 12px;
+    border-radius: 25px;
+    border: none;
     outline: none;
-    transition: 0.3s;
+    background: rgba(255,255,255,0.1);
+    color: white;
 }
 
-input:focus {
-    border: 2px solid #00c6ff;
-    box-shadow: 0 0 8px rgba(0, 198, 255, 0.6);
+input::placeholder {
+    color: #ccc;
 }
 
 button {
     margin-left: 10px;
-    padding: 10px 18px;
+    padding: 12px 18px;
+    border-radius: 25px;
     border: none;
-    border-radius: 20px;
-    background: linear-gradient(90deg, #007bff, #00c6ff);
-    color: white;
     cursor: pointer;
-    font-weight: bold;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    background: linear-gradient(145deg, #ff6600, #8a2be2);
+    color: white;
+    transition: 0.3s;
 }
 
 button:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 12px rgba(0, 198, 255, 0.7);
-}
-
-.typing {
-    font-style: italic;
-    opacity: 0.7;
-    animation: blink 1s infinite;
-}
-
-@keyframes pop {
-    0% { transform: scale(0.9); opacity: 0; }
-    100% { transform: scale(1); opacity: 1; }
-}
-
-@keyframes blink {
-    0% { opacity: 0.3; }
-    50% { opacity: 1; }
-    100% { opacity: 0.3; }
+    transform: scale(1.08);
+    box-shadow: 0 0 20px rgba(255, 102, 0, 0.9);
 }
